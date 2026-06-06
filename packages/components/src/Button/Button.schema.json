@@ -1,0 +1,170 @@
+{
+  "name": "Button",
+  "figmaNodeId": "4185:3778",
+  "figmaDangerNodeId": "185:852",
+  "figmaFileKey": "CcEZvvXKRJDTzVLs5xhfKF",
+  "figmaLastSynced": "2026-06-06",
+  "props": {
+    "hierarchy": {
+      "type": "enum",
+      "values": ["Primary", "Neutral", "Subtle", "Danger", "DangerSubtle"],
+      "default": "Primary",
+      "figmaProperty": "variant",
+      "note": "Primary/Neutral/Subtle from node 4185:3778. Danger/DangerSubtle merged from node 185:852 (variant=Primary and variant=Subtle respectively)."
+    },
+    "size": {
+      "type": "enum",
+      "values": ["Medium", "Small"],
+      "default": "Medium",
+      "figmaProperty": "Size"
+    },
+    "hasIconStart": {
+      "type": "boolean",
+      "default": false,
+      "figmaProperty": "Icon Left"
+    },
+    "hasIconEnd": {
+      "type": "boolean",
+      "default": false,
+      "figmaProperty": "Icon Right"
+    },
+    "iconStart": {
+      "type": "ReactNode",
+      "default": null,
+      "figmaProperty": "Icon Left",
+      "note": "Rendered before label. hasIconStart must be true. Caller is responsible for icon sizing (Figma layer: 16dp, no token)."
+    },
+    "iconEnd": {
+      "type": "ReactNode",
+      "default": null,
+      "figmaProperty": "Icon Right",
+      "note": "Rendered after label. hasIconEnd must be true."
+    },
+    "label": {
+      "type": "string",
+      "default": "Button",
+      "figmaProperty": "Label"
+    },
+    "disabled": {
+      "type": "boolean",
+      "default": false,
+      "figmaProperty": null,
+      "note": "RN-only. Maps to Figma state=Disabled."
+    },
+    "onPress": {
+      "type": "function",
+      "default": null,
+      "figmaProperty": null
+    }
+  },
+  "states": ["Default", "Hover", "Disabled"],
+  "tokens": {
+    "layout": {
+      "borderRadius": "Size.Radius['200']",
+      "borderWidth": "Size.Stroke.Border",
+      "paddingMedium": "Size.Space['300']",
+      "paddingSmall": "Size.Space['200']",
+      "gap": "Size.Space['200']"
+    },
+    "typography": {
+      "fontFamily": "Typography.Body.Font_Family",
+      "fontSize": "Typography.Body.Size_Medium",
+      "fontWeight": "Typography.Body.Font_Weight_Regular",
+      "lineHeight": "Typography.Body.Size_Medium"
+    },
+    "variants": {
+      "Primary": {
+        "Default": {
+          "backgroundColor": "Color.Background.Brand.Default",
+          "borderColor": "Color.Border.Brand.Default",
+          "textColor": "Color.Text.Brand.On_Brand"
+        },
+        "Hover": {
+          "backgroundColor": "Color.Background.Brand.Hover",
+          "borderColor": "Color.Border.Brand.Default",
+          "textColor": "Color.Text.Brand.On_Brand"
+        },
+        "Disabled": {
+          "backgroundColor": "Color.Background.Disabled.Default",
+          "borderColor": "Color.Border.Disabled.default",
+          "textColor": "Color.Text.Disabled.On_Disabled"
+        }
+      },
+      "Neutral": {
+        "Default": {
+          "backgroundColor": "Color.Background.Neutral.Tertiary",
+          "borderColor": "Color.Border.Neutral.Secondary",
+          "textColor": "Color.Text.Default.Default"
+        },
+        "Hover": {
+          "backgroundColor": "Color.Background.Neutral.Tertiary_Hover",
+          "borderColor": "Color.Border.Neutral.Secondary",
+          "textColor": "Color.Text.Default.Default"
+        },
+        "Disabled": {
+          "backgroundColor": "Color.Background.Disabled.Default",
+          "borderColor": "Color.Border.Disabled.default",
+          "textColor": "Color.Text.Disabled.On_Disabled"
+        }
+      },
+      "Subtle": {
+        "Default_Medium": {
+          "backgroundColor": "transparent",
+          "borderWidth": 0,
+          "textColor": "Color.Text.Neutral.Default",
+          "note": "Figma quirk: Medium uses Text.Neutral.Default (#303030)"
+        },
+        "Default_Small": {
+          "backgroundColor": "transparent",
+          "borderWidth": 0,
+          "textColor": "Color.Text.Default.Default",
+          "note": "Figma quirk: Small uses Text.Default.Default (#1e1e1e)"
+        },
+        "Hover": {
+          "backgroundColor": "transparent",
+          "borderColor": "Color.Border.Default.Default",
+          "textColor": "Color.Text.Default.Default"
+        },
+        "Disabled": {
+          "backgroundColor": "Color.Background.Disabled.Default",
+          "borderColor": "Color.Border.Disabled.default",
+          "textColor": "Color.Text.Disabled.On_Disabled"
+        }
+      },
+      "Danger": {
+        "Default": {
+          "backgroundColor": "Color.Background.Danger.Default",
+          "borderColor": "Color.Border.Danger.Secondary",
+          "textColor": "Color.Text.Danger.On_Danger"
+        },
+        "Hover": {
+          "backgroundColor": "Color.Background.Danger.Hover",
+          "borderColor": "Color.Border.Danger.Default",
+          "textColor": "Color.Text.Danger.On_Danger"
+        },
+        "Disabled": {
+          "backgroundColor": "Color.Background.Disabled.Default",
+          "borderColor": "Color.Border.Disabled.default",
+          "textColor": "Color.Text.Disabled.On_Disabled"
+        }
+      },
+      "DangerSubtle": {
+        "Default": {
+          "backgroundColor": "transparent",
+          "borderWidth": 0,
+          "textColor": "Color.Text.Danger.Default"
+        },
+        "Hover": {
+          "backgroundColor": "Color.Background.Danger.Tertiary_Hover",
+          "borderColor": "Color.Border.Danger.Default",
+          "textColor": "Color.Text.Danger.Default"
+        },
+        "Disabled": {
+          "backgroundColor": "Color.Background.Disabled.Default",
+          "borderColor": "Color.Border.Disabled.default",
+          "textColor": "Color.Text.Disabled.Default"
+        }
+      }
+    }
+  }
+}

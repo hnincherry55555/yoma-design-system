@@ -1,60 +1,133 @@
 # Button
 
-The `Button` component is the primary interactive element. It consumes only design tokens — no raw style values.
+The `Button` component is built directly from Figma nodes [`4185:3778`](https://www.figma.com/design/CcEZvvXKRJDTzVLs5xhfKF/Simple-Design-System--Community-?node-id=4185-3778) (Primary, Neutral, Subtle) and [`185:852`](https://www.figma.com/design/CcEZvvXKRJDTzVLs5xhfKF/Simple-Design-System--Community-?node-id=185-852) (Danger, DangerSubtle). All values come from design tokens — no raw style values.
+
+## Install
+
+```bash
+npm install @yoma-ds/components @yoma-ds/tokens
+```
 
 ## Import
 
 ```tsx
 import { Button } from '@yoma-ds/components'
+import type { ButtonHierarchy, ButtonSize, ButtonProps } from '@yoma-ds/components'
 ```
 
 ## Examples
 
-### Variants
+### Hierarchy
 
 ```tsx
-<Button label="Primary" variant="primary" onPress={() => {}} />
-<Button label="Secondary" variant="secondary" onPress={() => {}} />
-<Button label="Ghost" variant="ghost" onPress={() => {}} />
-<Button label="Danger" variant="danger" onPress={() => {}} />
+<Button label="Primary"      hierarchy="Primary"      onPress={() => {}} />
+<Button label="Neutral"      hierarchy="Neutral"       onPress={() => {}} />
+<Button label="Subtle"       hierarchy="Subtle"        onPress={() => {}} />
+<Button label="Danger"       hierarchy="Danger"        onPress={() => {}} />
+<Button label="Danger Subtle" hierarchy="DangerSubtle" onPress={() => {}} />
 ```
 
 ### Sizes
 
 ```tsx
-<Button label="Small" size="sm" onPress={() => {}} />
-<Button label="Medium" size="md" onPress={() => {}} />
-<Button label="Large" size="lg" onPress={() => {}} />
+<Button label="Medium" size="Medium" onPress={() => {}} />
+<Button label="Small"  size="Small"  onPress={() => {}} />
 ```
 
-### States
+### Icons
 
 ```tsx
-<Button label="Loading" loading onPress={() => {}} />
-<Button label="Disabled" disabled onPress={() => {}} />
-<Button label="Full Width" fullWidth onPress={() => {}} />
+import { StarIcon, XIcon } from './icons'
+
+// Icon on the left
+<Button
+  label="With Icon"
+  hierarchy="Primary"
+  hasIconStart
+  iconStart={<StarIcon width={16} height={16} />}
+  onPress={() => {}}
+/>
+
+// Icon on the right
+<Button
+  label="With Icon"
+  hierarchy="Primary"
+  hasIconEnd
+  iconEnd={<XIcon width={16} height={16} />}
+  onPress={() => {}}
+/>
+```
+
+### Disabled
+
+```tsx
+<Button label="Disabled Primary" hierarchy="Primary" disabled onPress={() => {}} />
+<Button label="Disabled Danger"  hierarchy="Danger"  disabled onPress={() => {}} />
 ```
 
 ## Props
 
 | Prop | Type | Default | Description |
 |------|------|---------|-------------|
-| `label` | `string` | required | Button text |
-| `variant` | `'primary' \| 'secondary' \| 'ghost' \| 'danger'` | `'primary'` | Visual style |
-| `size` | `'sm' \| 'md' \| 'lg'` | `'md'` | Size variant |
-| `loading` | `boolean` | `false` | Shows spinner, disables press |
-| `disabled` | `boolean` | `false` | Disables interaction |
-| `fullWidth` | `boolean` | `false` | Stretches to container width |
-| `onPress` | `() => void` | — | Press handler |
+| `hierarchy` | `'Primary' \| 'Neutral' \| 'Subtle' \| 'Danger' \| 'DangerSubtle'` | `'Primary'` | Visual importance level (maps to Figma `variant` property) |
+| `size` | `'Medium' \| 'Small'` | `'Medium'` | Button size (maps to Figma `Size` property) |
+| `label` | `string` | `'Button'` | Button label text |
+| `hasIconStart` | `boolean` | `false` | Show icon slot before label (Figma: `Icon Left`) |
+| `hasIconEnd` | `boolean` | `false` | Show icon slot after label (Figma: `Icon Right`) |
+| `iconStart` | `ReactNode` | `null` | Icon element before label — size your icon to 16dp |
+| `iconEnd` | `ReactNode` | `null` | Icon element after label — size your icon to 16dp |
+| `disabled` | `boolean` | `false` | Disables interaction and applies disabled token styles |
+| `onPress` | `() => void` | `undefined` | Press handler |
+
+## Figma Properties
+
+| Figma Property | React Native Prop | Notes |
+|----------------|-------------------|-------|
+| `variant` | `hierarchy` | `Primary / Neutral / Subtle` from node `4185:3778`; `Primary / Subtle` from node `185:852` merged as `Danger / DangerSubtle` |
+| `Size` | `size` | `Medium / Small` |
+| `Icon Left` | `hasIconStart` + `iconStart` | Split into boolean gate and ReactNode |
+| `Icon Right` | `hasIconEnd` + `iconEnd` | Split into boolean gate and ReactNode |
+| `State = Hover` | Pressable `pressed` | Mapped to Pressable press callback |
+| `State = Disabled` | `disabled` prop | Applies disabled token styles |
 
 ## Tokens Used
 
+All values resolved through `@yoma-ds/tokens` — no raw hex or number values in the component.
+
 | Token | Purpose |
 |-------|---------|
-| `Color.Background.Brand.Default` | Primary variant background |
-| `Color.Background.Danger.Default` | Danger variant background |
-| `Color.Border.Brand.Default` | Secondary variant border |
-| `Color.Text.Brand.On_Brand` | Primary variant label colour |
-| `Size.Radius['200']` | Corner radius |
-| `Size.Space['300']` / `['400']` / `['600']` | Padding per size |
-| `Typography.Body.*` | Font family, size, weight |
+| `Color.Background.Brand.Default` | Primary background — default |
+| `Color.Background.Brand.Hover` | Primary background — pressed |
+| `Color.Border.Brand.Default` | Primary border |
+| `Color.Text.Brand.On_Brand` | Primary label |
+| `Color.Background.Neutral.Tertiary` | Neutral background — default |
+| `Color.Background.Neutral.Tertiary_Hover` | Neutral background — pressed |
+| `Color.Border.Neutral.Secondary` | Neutral border |
+| `Color.Text.Default.Default` | Neutral label |
+| `Color.Border.Default.Default` | Subtle border — pressed state only |
+| `Color.Text.Neutral.Default` | Subtle label (Medium, default) |
+| `Color.Background.Danger.Default` | Danger background — default |
+| `Color.Background.Danger.Hover` | Danger background — pressed |
+| `Color.Border.Danger.Secondary` | Danger border — default |
+| `Color.Border.Danger.Default` | Danger border — pressed |
+| `Color.Text.Danger.On_Danger` | Danger label |
+| `Color.Background.Danger.Tertiary_Hover` | DangerSubtle background — pressed |
+| `Color.Text.Danger.Default` | DangerSubtle label |
+| `Color.Background.Disabled.Default` | Disabled background (all hierarchies) |
+| `Color.Border.Disabled.default` | Disabled border (all hierarchies) |
+| `Color.Text.Disabled.On_Disabled` | Disabled label (Primary / Neutral / Subtle / Danger) |
+| `Color.Text.Disabled.Default` | Disabled label (DangerSubtle) |
+| `Size.Radius['200']` | Border radius — 8dp |
+| `Size.Stroke.Border` | Border width — 1dp |
+| `Size.Space['300']` | Padding — Medium size — 12dp |
+| `Size.Space['200']` | Padding + gap — Small size / icon gap — 8dp |
+| `Typography.Body.Font_Family` | Label font family (Inter) |
+| `Typography.Body.Size_Medium` | Label font size — 16dp |
+| `Typography.Body.Font_Weight_Regular` | Label font weight — 400 |
+
+## Design Notes
+
+- **Pressed state** maps to Figma `State = Hover`. React Native has no hover; `Pressable` press is the equivalent.
+- **Subtle / Default** has a Figma quirk: Medium uses `Color.Text.Neutral.Default` (#303030) and Small uses `Color.Text.Default.Default` (#1e1e1e). Both are implemented exactly as Figma specifies.
+- **Icon sizing**: Figma specifies 16dp icon slots. No token exists for this value — the caller is responsible for sizing the icon ReactNode (e.g. `width={16} height={16}`).
+- **`transparent`**: Used in Subtle and DangerSubtle default states where Figma applies no background or border. `transparent` is a React Native named color with no corresponding design token.

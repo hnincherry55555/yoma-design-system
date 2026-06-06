@@ -1,5 +1,8 @@
 {
   "extends": "@yoma-ds/tsconfig/react-native.json",
+  "compilerOptions": {
+    "jsx": "react-native"
+  },
   "include": ["src/**/*"],
   "exclude": ["dist", "node_modules"]
 }

@@ -50,6 +50,19 @@ declare module 'react-native' {
     accessibilityRole?: string
     accessibilityState?: Record<string, unknown>
   }
+  export interface PressableStateCallbackType {
+    pressed: boolean
+  }
+  export interface PressableProps {
+    style?: StyleProp<ViewStyle> | ((state: PressableStateCallbackType) => StyleProp<ViewStyle>)
+    children?: ReactNode | ((state: PressableStateCallbackType) => ReactNode)
+    onPress?: () => void
+    disabled?: boolean
+    accessibilityRole?: string
+    accessibilityLabel?: string
+    accessibilityState?: Record<string, unknown>
+    hitSlop?: number | { top?: number; bottom?: number; left?: number; right?: number }
+  }
   export interface ActivityIndicatorProps {
     size?: 'small' | 'large' | number
     color?: string
@@ -60,6 +73,7 @@ declare module 'react-native' {
   export class Text extends React.Component<TextProps> {}
   export class TextInput extends React.Component<TextInputProps> {}
   export class TouchableOpacity extends React.Component<TouchableOpacityProps> {}
+  export class Pressable extends React.Component<PressableProps> {}
   export class ActivityIndicator extends React.Component<ActivityIndicatorProps> {}
 
   export const StyleSheet: {
