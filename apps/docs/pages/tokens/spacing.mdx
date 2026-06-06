@@ -1,0 +1,57 @@
+# Spacing & Size Tokens
+
+All spacing, radius, and size values come from the Figma **Size** variable collection.
+
+## Spacing Scale
+
+| Token | Value | Typical Use |
+|-------|-------|-------------|
+| `Size.Space['050']` | 2px | Micro gaps |
+| `Size.Space['100']` | 4px | Icon gaps |
+| `Size.Space['150']` | 6px | Tight padding |
+| `Size.Space['200']` | 8px | Small padding |
+| `Size.Space['300']` | 12px | Component padding |
+| `Size.Space['400']` | 16px | Default padding |
+| `Size.Space['600']` | 24px | Section gap |
+| `Size.Space['800']` | 32px | Large section gap |
+| `Size.Space['1200']` | 48px | Page sections |
+| `Size.Space['1600']` | 64px | Hero sections |
+
+## Border Radius
+
+| Token | Value | Use |
+|-------|-------|-----|
+| `Size.Radius['100']` | 4px | Subtle rounding |
+| `Size.Radius['200']` | 8px | Default (buttons, inputs, cards) |
+| `Size.Radius['400']` | 16px | Large cards, modals |
+| `Size.Radius.Full` | 9999px | Pills, chips, avatars |
+
+## Stroke / Border Width
+
+| Token | Value | Use |
+|-------|-------|-----|
+| `Size.Stroke.Border` | 1px | All standard borders |
+| `Size.Stroke.Focus_Ring` | 2px | Focus indicators |
+
+## Icon Sizes
+
+| Token | Value |
+|-------|-------|
+| `Size.Icon.Small` | 24px |
+| `Size.Icon.Medium` | 32px |
+| `Size.Icon.Large` | 40px |
+
+## Usage in React Native
+
+```tsx
+import { Size } from '@yoma-ds/tokens'
+import { StyleSheet } from 'react-native'
+
+const styles = StyleSheet.create({
+  card: {
+    padding: Size.Space['400'],
+    borderRadius: Size.Radius['200'],
+    gap: Size.Space['300'],
+  },
+})
+```

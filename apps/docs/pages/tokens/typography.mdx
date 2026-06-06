@@ -1,0 +1,70 @@
+# Typography Tokens
+
+## Font Families
+
+| Token | Value | Usage |
+|-------|-------|-------|
+| `Typography_Primitives.Family_Sans` | `Inter` | All UI text |
+| `Typography_Primitives.Family_Serif` | `Noto Serif` | Long-form content |
+| `Typography_Primitives.Family_Mono` | `Roboto Mono` | Code blocks |
+
+## Semantic Type Roles
+
+### Title Hero
+Largest display text. Use for splash screens and hero sections.
+
+```tsx
+import { Text } from '@yoma-ds/components'
+<Text variant="titleHero">Welcome</Text>
+```
+
+| Property | Value |
+|----------|-------|
+| Font family | Inter |
+| Size | 64px (Scale 09) |
+| Weight | Bold (700) |
+
+### Heading
+Section headings inside screens.
+
+```tsx
+<Text variant="heading">Section Title</Text>
+```
+
+| Property | Value |
+|----------|-------|
+| Size Small | 20px |
+| Size Base | 24px |
+| Size Large | 32px |
+| Weight | Semibold (600) |
+
+### Body
+Default paragraph and UI text.
+
+```tsx
+<Text variant="bodyMd">Regular content text</Text>
+<Text variant="bodySm">Small caption or hint</Text>
+```
+
+| Token | Size |
+|-------|------|
+| `Typography.Body.Size_Large` | 20px |
+| `Typography.Body.Size_Medium` | 16px |
+| `Typography.Body.Size_Small` | 14px |
+| Weight Regular | 400 |
+| Weight Strong | 600 |
+
+## Direct Token Usage
+
+```tsx
+import { Typography } from '@yoma-ds/tokens'
+import { StyleSheet } from 'react-native'
+
+const styles = StyleSheet.create({
+  myText: {
+    fontFamily: Typography.Body.Font_Family,
+    fontSize: Typography.Body.Size_Medium,
+    fontWeight: String(Typography.Body.Font_Weight_Regular),
+  },
+})
+```

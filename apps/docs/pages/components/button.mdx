@@ -1,0 +1,60 @@
+# Button
+
+The `Button` component is the primary interactive element. It consumes only design tokens — no raw style values.
+
+## Import
+
+```tsx
+import { Button } from '@yoma-ds/components'
+```
+
+## Examples
+
+### Variants
+
+```tsx
+<Button label="Primary" variant="primary" onPress={() => {}} />
+<Button label="Secondary" variant="secondary" onPress={() => {}} />
+<Button label="Ghost" variant="ghost" onPress={() => {}} />
+<Button label="Danger" variant="danger" onPress={() => {}} />
+```
+
+### Sizes
+
+```tsx
+<Button label="Small" size="sm" onPress={() => {}} />
+<Button label="Medium" size="md" onPress={() => {}} />
+<Button label="Large" size="lg" onPress={() => {}} />
+```
+
+### States
+
+```tsx
+<Button label="Loading" loading onPress={() => {}} />
+<Button label="Disabled" disabled onPress={() => {}} />
+<Button label="Full Width" fullWidth onPress={() => {}} />
+```
+
+## Props
+
+| Prop | Type | Default | Description |
+|------|------|---------|-------------|
+| `label` | `string` | required | Button text |
+| `variant` | `'primary' \| 'secondary' \| 'ghost' \| 'danger'` | `'primary'` | Visual style |
+| `size` | `'sm' \| 'md' \| 'lg'` | `'md'` | Size variant |
+| `loading` | `boolean` | `false` | Shows spinner, disables press |
+| `disabled` | `boolean` | `false` | Disables interaction |
+| `fullWidth` | `boolean` | `false` | Stretches to container width |
+| `onPress` | `() => void` | — | Press handler |
+
+## Tokens Used
+
+| Token | Purpose |
+|-------|---------|
+| `Color.Background.Brand.Default` | Primary variant background |
+| `Color.Background.Danger.Default` | Danger variant background |
+| `Color.Border.Brand.Default` | Secondary variant border |
+| `Color.Text.Brand.On_Brand` | Primary variant label colour |
+| `Size.Radius['200']` | Corner radius |
+| `Size.Space['300']` / `['400']` / `['600']` | Padding per size |
+| `Typography.Body.*` | Font family, size, weight |

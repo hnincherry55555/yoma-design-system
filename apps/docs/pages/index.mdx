@@ -1,0 +1,45 @@
+# Yoma Design System
+
+A production-ready, token-driven **React Native** component library built for Yoma Fleet products.
+
+## Install
+
+```bash
+npm install @yoma-ds/tokens @yoma-ds/components
+# or
+yarn add @yoma-ds/tokens @yoma-ds/components
+# or
+pnpm add @yoma-ds/tokens @yoma-ds/components
+```
+
+## Quick Start
+
+```tsx
+import { Button, Text } from '@yoma-ds/components'
+
+export default function MyScreen() {
+  return (
+    <>
+      <Text variant="heading">Hello Yoma</Text>
+      <Button label="Get Started" onPress={() => {}} />
+    </>
+  )
+}
+```
+
+## What's Inside
+
+| Package | Description |
+|---------|-------------|
+| `@yoma-ds/tokens` | Colors, spacing, typography, radii — exported as typed TypeScript |
+| `@yoma-ds/components` | React Native UI components built on top of tokens |
+
+## Design Tokens
+
+All tokens are sourced directly from Figma variables and exported as fully typed TypeScript objects.
+No hardcoded values anywhere in the component library.
+
+Browse tokens:
+- [Colors](/tokens/colors)
+- [Typography](/tokens/typography)
+- [Spacing](/tokens/spacing)

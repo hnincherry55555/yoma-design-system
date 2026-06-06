@@ -1,0 +1,27 @@
+{
+  "name": "@yoma-ds/tokens",
+  "version": "0.1.0",
+  "description": "Yoma Design System — design tokens (colors, typography, spacing, radii)",
+  "license": "MIT",
+  "type": "module",
+  "main": "./dist/index.js",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "import": "./dist/index.js",
+      "types": "./dist/index.d.ts"
+    },
+    "./tokens.json": "./src/figma/variables.json"
+  },
+  "files": ["dist", "src/figma/variables.json"],
+  "scripts": {
+    "generate": "node scripts/generate.mjs",
+    "build": "tsc --project tsconfig.build.json",
+    "clean": "rm -rf dist"
+  },
+  "devDependencies": {
+    "@yoma-ds/tsconfig": "workspace:*",
+    "typescript": "^5.4.0"
+  }
+}

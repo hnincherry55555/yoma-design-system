@@ -1,0 +1,26 @@
+{
+  "name": "@yoma-ds/docs",
+  "version": "0.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "clean": "rm -rf .next out"
+  },
+  "dependencies": {
+    "@yoma-ds/tokens": "workspace:*",
+    "next": "^14.2.0",
+    "nextra": "^2.13.0",
+    "nextra-theme-docs": "^2.13.0",
+    "react": "^18.3.0",
+    "react-dom": "^18.3.0"
+  },
+  "devDependencies": {
+    "@types/node": "^20.0.0",
+    "@types/react": "^18.3.0",
+    "@types/react-dom": "^18.3.0",
+    "@yoma-ds/tsconfig": "workspace:*",
+    "typescript": "^5.4.0"
+  }
+}
