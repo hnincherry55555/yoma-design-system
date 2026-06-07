@@ -1,0 +1,5 @@
+{
+  "installCommand": "cd ../.. && pnpm install --no-frozen-lockfile",
+  "buildCommand": "cd ../.. && pnpm --filter @yoma-ds/tokens build && pnpm --filter @yoma-ds/docs build",
+  "framework": "nextjs"
+}
